@@ -4,6 +4,7 @@ import { Link, useLocation } from "react-router-dom";
 import { useAuth } from "../auth/AuthProvider.jsx";
 import { api } from "../lib/api.js";
 import { formatDateOnly } from "../lib/dates.js";
+import { useWorkspaceRealtimeRefresh } from "../hooks/useWorkspaceRealtimeRefresh.js";
 
 const labels = {
   SUBMITTED: "Submitted", ACCEPTED: "Accepted", PARTIALLY_ACCEPTED: "Partially accepted", REJECTED: "Rejected",
@@ -49,6 +50,15 @@ export default function RetailerOrdersPage() {
     } catch (requestError) { setDetailError(requestError.message); }
     finally { setDetailLoading(false); }
   }
+
+  useWorkspaceRealtimeRefresh(async () => {
+    try {
+      await loadOrders();
+      if (selectedId) await loadOrderDetails(selectedId);
+    } catch (requestError) {
+      setError(requestError.message);
+    }
+  });
 
   async function openOrder(orderId) {
     if (selectedId === orderId) {

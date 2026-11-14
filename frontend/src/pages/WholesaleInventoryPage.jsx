@@ -3,6 +3,7 @@ import { Boxes, ArrowRightLeft, PackageCheck, Search, Warehouse, X } from "lucid
 import { Link } from "react-router-dom";
 import { useAuth } from "../auth/AuthProvider.jsx";
 import { api } from "../lib/api.js";
+import { useWorkspaceRealtimeRefresh } from "../hooks/useWorkspaceRealtimeRefresh.js";
 
 function formatDate(value) {
   const date = new Date(value);
@@ -47,6 +48,14 @@ export default function WholesaleInventoryPage() {
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
   }, []);
+
+  useWorkspaceRealtimeRefresh(async () => {
+    try {
+      await loadData();
+    } catch (requestError) {
+      setError(requestError.message);
+    }
+  });
 
   const filteredProducts = useMemo(() => {
     const value = search.trim().toLowerCase();

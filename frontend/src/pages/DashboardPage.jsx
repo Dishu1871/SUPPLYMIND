@@ -5,6 +5,7 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { api } from "../lib/api.js";
+import { useWorkspaceRealtimeRefresh } from "../hooks/useWorkspaceRealtimeRefresh.js";
 
 const dashboardCards = {
   MANUFACTURER: [
@@ -91,6 +92,8 @@ export default function DashboardPage({ businessType, organization, jobRole }) {
   useEffect(() => {
     loadOverview();
   }, [businessType, loadOverview]);
+
+  useWorkspaceRealtimeRefresh(loadOverview);
 
   const cards = (dashboardCards[businessType] || []).filter((card) =>
     (!card.roles || card.roles.includes(jobRole)) && overview?.metrics?.[card.key] !== undefined,

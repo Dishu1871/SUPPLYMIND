@@ -3,6 +3,7 @@ import { Boxes, Building2, ClipboardList, PackageSearch, Plus, Search, ShoppingC
 import { useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../auth/AuthProvider.jsx";
 import { api } from "../lib/api.js";
+import { useWorkspaceRealtimeRefresh } from "../hooks/useWorkspaceRealtimeRefresh.js";
 
 export default function RetailerCatalogPage() {
   const { user } = useAuth();
@@ -52,6 +53,16 @@ export default function RetailerCatalogPage() {
       .finally(() => { if (active) setCatalogLoading(false); });
     return () => { active = false; };
   }, [selectedWholesalerId]);
+
+  useWorkspaceRealtimeRefresh(async () => {
+    if (!selectedWholesalerId) return;
+    try {
+      const result = await api.retailerWholesaleCatalog(selectedWholesalerId);
+      setProducts(result.products);
+    } catch (requestError) {
+      setError(requestError.message);
+    }
+  });
 
   const selectedWholesaler = wholesalers.find((item) => item.wholesaleOrganizationId === selectedWholesalerId);
   const visibleProducts = useMemo(() => {

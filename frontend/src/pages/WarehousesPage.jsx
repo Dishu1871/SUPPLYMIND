@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { MapPin, PackageCheck, Pencil, Plus, Warehouse } from "lucide-react";
 import { useAuth } from "../auth/AuthProvider.jsx";
 import { api } from "../lib/api.js";
+import { useWorkspaceRealtimeRefresh } from "../hooks/useWorkspaceRealtimeRefresh.js";
 
 const emptyForm = {
   name: "",
@@ -54,6 +55,14 @@ export default function WarehousesPage() {
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
   }, []);
+
+  useWorkspaceRealtimeRefresh(async () => {
+    try {
+      await loadWarehouses();
+    } catch (requestError) {
+      setError(requestError.message);
+    }
+  });
 
   function openCreate() {
     setEditing(null);

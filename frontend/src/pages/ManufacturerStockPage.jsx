@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { ArrowDownLeft, ArrowUpRight, ClipboardClock, PackageCheck, Plus, Search, X } from "lucide-react";
 import { useAuth } from "../auth/AuthProvider.jsx";
 import { api } from "../lib/api.js";
+import { useWorkspaceRealtimeRefresh } from "../hooks/useWorkspaceRealtimeRefresh.js";
 
 function formatDate(value) {
   return new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" }).format(new Date(value));
@@ -37,6 +38,8 @@ export default function ManufacturerStockPage() {
   }, []);
 
   useEffect(() => { loadStock(); }, [loadStock]);
+
+  useWorkspaceRealtimeRefresh(loadStock);
 
   const visibleProducts = useMemo(() => {
     if (!stock) return [];

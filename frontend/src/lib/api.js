@@ -1,5 +1,10 @@
 const API_BASE = import.meta.env.VITE_API_URL || "http://localhost:4000/api/v1";
 export const WORKSPACE_DATA_CHANGED_EVENT = "supplymind:workspace-data-changed";
+export const WORKSPACE_REMOTE_DATA_CHANGED_EVENT = "supplymind:workspace-remote-data-changed";
+
+export function createWorkspaceEventSource() {
+  return new EventSource(API_BASE + "/events", { withCredentials: true });
+}
 
 function notifyWorkspaceDataChanged(path, options) {
   const method = (options.method || "GET").toUpperCase();

@@ -1,6 +1,6 @@
 # SUPPLYMIND Product Blueprint
 
-Status: approved blueprint. Phases 1–8 are implemented. Manufacturer catalog and stock, business connections, purchase orders, warehouse inventory, retailer ordering and fulfillment, and shipment tracking are in place.
+Status: approved blueprint. Phases 1–10 are implemented. Manufacturer catalog and stock, business connections, purchase orders, warehouse inventory, retailer ordering and fulfillment, shipment tracking, role-specific overviews, and live workspace updates are in place.
 
 ### Implemented in Phase 3
 
@@ -49,6 +49,20 @@ Status: approved blueprint. Phases 1–8 are implemented. Manufacturer catalog a
 - Wholesale users prepare and dispatch the accepted order. Dispatch reduces the warehouse balance, reserved balance, and Wholesale inventory total in one transaction.
 - Wholesale records carrier and tracking details, updates shipment status, and shares the delivery timeline with the retailer. Retailers can confirm receipt after delivery is marked.
 - Order, reservation, dispatch, shipment, and receipt actions are audited. No retailer connections, orders, or shipments are preloaded.
+
+### Implemented in Phase 9
+
+- Each business type has an overview built from its own PostgreSQL data, with role-appropriate metrics, items needing attention, and recent order or shipment activity.
+- Overview links open the related order or shipment record in the correct workspace section.
+
+### Implemented in Phase 10
+
+- PostgreSQL publishes lightweight workspace-change notifications after audited order, shipment, receipt, inventory, and connection actions commit.
+- The backend streams those notifications over authenticated Server-Sent Events. Each stream is scoped to the signed-in user's organization and permission set; the event contains no business record details.
+- Connected workspaces receive order and shipment updates. Relevant manufacturer stock and wholesale inventory changes also refresh connected business catalogs.
+- Open overview, order, shipment, inventory, warehouse, and retailer catalog pages refresh from their existing organization-scoped APIs when an update arrives.
+- The workspace header shows whether live updates are connected or reconnecting. Streams periodically reconnect to re-check the signed-in session.
+- The live event flow uses PostgreSQL LISTEN/NOTIFY and Server-Sent Events. No carrier feed or external messaging service is configured.
 
 ## 1. Product understanding
 

@@ -67,7 +67,7 @@ const setupTaskDetails = {
 };
 
 export default function WorkspaceLayout({ children }) {
-  const { user, signOut } = useAuth();
+  const { user, signOut, realtimeStatus } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const businessType = user.businessType;
@@ -170,7 +170,12 @@ export default function WorkspaceLayout({ children }) {
 
       <div className="workspace-main">
         <header className="workspace-topbar">
-          <div className="breadcrumb">Your workspace</div>
+          <div className="workspace-topbar-leading">
+            <div className="breadcrumb">Your workspace</div>
+            <div className={"realtime-indicator realtime-indicator-" + realtimeStatus} role="status" aria-live="polite">
+              <span />{realtimeStatus === "connected" ? "Live updates" : realtimeStatus === "reconnecting" ? "Reconnecting" : "Connecting"}
+            </div>
+          </div>
           <div className="account-menu">
             <div className="account-avatar">{user.fullName.slice(0, 1).toUpperCase()}</div>
             <div className="account-summary">

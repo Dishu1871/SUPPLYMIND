@@ -3,6 +3,7 @@ import { ArrowDown, ArrowUp, Building2, CalendarClock, Check, Clipboard, Clipboa
 import { useAuth } from "../auth/AuthProvider.jsx";
 import { api } from "../lib/api.js";
 import { formatDateOnly } from "../lib/dates.js";
+import { useWorkspaceRealtimeRefresh } from "../hooks/useWorkspaceRealtimeRefresh.js";
 
 const statusLabels = { SUBMITTED: "Submitted", ACCEPTED: "Accepted", PARTIALLY_ACCEPTED: "Partially accepted", REJECTED: "Rejected", PREPARING: "Preparing", DISPATCHED: "Dispatched", IN_TRANSIT: "In transit", DELIVERED: "Delivered", RECEIVED: "Received" };
 function label(status) { return statusLabels[status] || status; }
@@ -77,6 +78,18 @@ export default function WholesaleRetailerOrdersPage() {
       setSelectedId(orderId);
     }
   }
+
+  useWorkspaceRealtimeRefresh(async () => {
+    try {
+      await loadPage();
+      if (selectedId) {
+        const result = await api.wholesaleRetailerOrder(selectedId);
+        setSelectedOrder(result.order);
+      }
+    } catch (requestError) {
+      setError(requestError.message);
+    }
+  });
 
   async function openOrder(orderId) {
     if (selectedId === orderId) { setSelectedId(""); setSelectedOrder(null); return; }

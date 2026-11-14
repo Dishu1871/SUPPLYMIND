@@ -3,6 +3,7 @@ import { AlertCircle, ArrowDown, ArrowUp, Check, ClipboardList, PackageSearch, X
 import { useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../auth/AuthProvider.jsx";
 import { api } from "../lib/api.js";
+import { useWorkspaceRealtimeRefresh } from "../hooks/useWorkspaceRealtimeRefresh.js";
 
 function formatDate(value) {
   const date = new Date(value);
@@ -53,6 +54,16 @@ export default function PurchaseOrdersPage() {
       : await api.wholesalePurchaseOrder(orderId);
     return result.order;
   }
+
+  useWorkspaceRealtimeRefresh(async () => {
+    try {
+      const result = isManufacturer ? await api.manufacturerPurchaseOrders() : await api.wholesalePurchaseOrders();
+      setOrders(result.orders);
+      if (selectedId) setSelectedOrder(await loadOrderDetails(selectedId));
+    } catch (requestError) {
+      setError(requestError.message);
+    }
+  });
 
   async function toggleOrder(orderId) {
     if (selectedId === orderId) {

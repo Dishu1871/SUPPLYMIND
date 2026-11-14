@@ -61,6 +61,7 @@ The website is available at http://localhost:5173; the API is available at http:
 - Wholesale users can create real warehouse records, view stock by location, move pooled stock into a warehouse, and review recent receipt and transfer movements. Existing pooled stock remains unassigned until a team member places it in a warehouse.
 - Wholesale users can invite a Retailer business through a one-time link. Connected retailers can browse available products, place orders, and follow shipment updates.
 - Wholesale users review retailer requests and choose accepted quantities from a warehouse. Acceptance reserves stock; dispatch reduces both warehouse and Wholesale on-hand balances. Retailers can confirm delivery receipt.
+- Connected workspaces receive live order and shipment updates through authenticated server-sent events. Open order, shipment, inventory, and relevant catalog screens refresh from the API after committed changes.
 - Dashboards and empty states do not contain fabricated business records.
 
 ## Database migrations

@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { useAuth } from "../auth/AuthProvider.jsx";
 import { api } from "../lib/api.js";
 import { formatDateOnly } from "../lib/dates.js";
+import { useWorkspaceRealtimeRefresh } from "../hooks/useWorkspaceRealtimeRefresh.js";
 
 const statusLabels = {
   PREPARING: "Preparing",
@@ -85,6 +86,18 @@ export default function ShipmentsPage() {
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
   }, [loadShipments]);
+
+  useWorkspaceRealtimeRefresh(async () => {
+    try {
+      await loadShipments();
+      if (selectedId) {
+        const result = await shipmentApi(isManufacturer).detail(selectedId);
+        setSelectedShipment(result.shipment);
+      }
+    } catch (requestError) {
+      setError(requestError.message);
+    }
+  });
 
   const selectedOrder = eligibleOrders.find((order) => order.id === selectedOrderId) || null;
   const activeCount = shipments.filter((shipment) => !["RECEIVED"].includes(shipment.status)).length;
