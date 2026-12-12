@@ -7,6 +7,7 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../auth/AuthProvider.jsx";
 import { api, WORKSPACE_DATA_CHANGED_EVENT } from "../lib/api.js";
 import { BUSINESS_TYPE_DETAILS } from "../lib/role-routing.js";
+import WorkspaceAssistant from "./WorkspaceAssistant.jsx";
 
 const jobRoleLabels = {
   OWNER: "Owner",
@@ -186,6 +187,7 @@ export default function WorkspaceLayout({ children }) {
         </header>
         <main className="workspace-content">{children}</main>
       </div>
+      <WorkspaceAssistant businessType={businessType} />
     </div>
   );
 }

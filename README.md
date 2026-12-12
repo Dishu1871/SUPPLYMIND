@@ -63,6 +63,13 @@ The website is available at http://localhost:5173; the API is available at http:
 - Wholesale users review retailer requests and choose accepted quantities from a warehouse. Acceptance reserves stock; dispatch reduces both warehouse and Wholesale on-hand balances. Retailers can confirm delivery receipt.
 - Connected workspaces receive live order and shipment updates through authenticated server-sent events. Open order, shipment, inventory, and relevant catalog screens refresh from the API after committed changes.
 - Dashboards and empty states do not contain fabricated business records.
+- The optional SupplyMind assistant answers read-only questions about the signed-in user's organization-scoped dashboard metrics, attention items, recent activity, product stock, shipment timelines and exceptions, replenishment signals, and recent operations.
+
+## Optional AI assistant
+
+The assistant is disabled unless `GEMINI_API_KEY` is set in `backend/.env`. The key remains on the backend; never add it to a frontend `VITE_` setting. `GEMINI_MODEL` can select the model and defaults to `gemini-3.5-flash-lite`.
+
+For an overview question, the backend sends the question, recent chat turns, and a limited organization- and role-scoped dashboard summary to Google's Gemini API. Product stock and shipment timeline questions send only the matching record's relevant fields. Replenishment signals compare current available stock with recent dispatched units, retailer orders, or manufacturer purchase-order demand for the previous 30 days, depending on workspace type. These are screening signals, not configured reorder points or forecasts. Shipment exceptions use estimated delivery dates and recorded progress timestamps; a shipment is flagged as stalled after more than seven days without recorded progress. The operations digest includes up to six recent records per permitted category from the previous 30 days and may include counterpart organization names. User identities, addresses, contact details, carrier tracking references, free-text notes and locations, database credentials, and arbitrary database access are excluded. Specific-record and insight queries are parameterized, read-only, scoped to the signed-in business and permitted role, and do not include prior chat turns. Google receives the question and whichever limited context is needed for its answer. Avoid sensitive personal details, check your Gemini API billing/data-use terms before sending business data, and verify important facts in SUPPLYMIND. No AI response writes to the database.
 
 ## Database migrations
 

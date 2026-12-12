@@ -265,15 +265,21 @@ router.get("/setup", requireAuth, async (request, response) => {
   });
 });
 
-router.get("/overview", requireAuth, async (request, response) => {
-  const organizationId = request.user.organization.id;
+export async function getWorkspaceOverview(organizationId, user) {
   let overview;
-  if (request.user.businessType === "MANUFACTURER") overview = await manufacturerOverview(organizationId, request.user);
-  else if (request.user.businessType === "WHOLESALE") overview = await wholesaleOverview(organizationId, request.user);
-  else if (request.user.businessType === "RETAILER") overview = await retailerOverview(organizationId, request.user);
-  else return response.status(403).json({ error: "Overview is not available for this account." });
+  if (user.businessType === "MANUFACTURER") overview = await manufacturerOverview(organizationId, user);
+  else if (user.businessType === "WHOLESALE") overview = await wholesaleOverview(organizationId, user);
+  else if (user.businessType === "RETAILER") overview = await retailerOverview(organizationId, user);
+  else throw new Error("Overview is not available for this account.");
+  return { businessType: user.businessType, ...overview };
+}
 
-  response.json({ overview: { businessType: request.user.businessType, ...overview } });
+router.get("/overview", requireAuth, async (request, response) => {
+  if (!["MANUFACTURER", "WHOLESALE", "RETAILER"].includes(request.user.businessType)) {
+    return response.status(403).json({ error: "Overview is not available for this account." });
+  }
+  const overview = await getWorkspaceOverview(request.user.organization.id, request.user);
+  response.json({ overview });
 });
 
 export default router;

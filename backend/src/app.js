@@ -12,6 +12,7 @@ import warehouseRoutes from "./modules/warehouses/warehouses.routes.js";
 import retailerOrderRoutes from "./modules/retailer-orders/retailer-orders.routes.js";
 import workspaceRoutes from "./modules/workspace/workspace.routes.js";
 import realtimeRoutes from "./modules/realtime/realtime.routes.js";
+import aiRoutes from "./modules/ai/ai.routes.js";
 import { pool } from "./db/pool.js";
 
 export const app = express();
@@ -31,6 +32,7 @@ app.use("/api/v1/auth", authRoutes);
 app.use("/api/v1", realtimeRoutes);
 app.use("/api/v1", teamRoutes);
 app.use("/api/v1/workspace", workspaceRoutes);
+app.use("/api/v1/ai", aiRoutes);
 app.use("/api/v1/manufacturer", manufacturerRoutes);
 app.use("/api/v1", partnerRoutes);
 app.use("/api/v1", retailerOrderRoutes);
