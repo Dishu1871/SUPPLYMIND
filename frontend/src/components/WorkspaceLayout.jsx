@@ -11,7 +11,7 @@ import WorkspaceAssistant from "./WorkspaceAssistant.jsx";
 
 const jobRoleLabels = {
   OWNER: "Owner",
-  MANAGER: "Operations manager",
+  MANAGER: "Operation manager",
   INVENTORY: "Inventory staff",
   DISPATCH: "Dispatch staff",
   PROCUREMENT: "Procurement staff",
